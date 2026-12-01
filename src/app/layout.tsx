@@ -3,7 +3,7 @@ import Script from "next/script";
 import SiteFooter from "@/components/SiteFooter";
 import SiteHeader from "@/components/SiteHeader";
 import { robotsMeta } from "@/lib/indexing";
-import { ADS, SITE, adsEnabled } from "@/lib/site";
+import { ADS, GA_ID, GSC_TOKEN, SITE, adsEnabled, gaEnabled } from "@/lib/site";
 import "./globals.css";
 
 export const metadata: Metadata = {
@@ -12,6 +12,7 @@ export const metadata: Metadata = {
   description: SITE.tagline,
   applicationName: SITE.name,
   robots: robotsMeta(),
+  ...(GSC_TOKEN ? { verification: { google: GSC_TOKEN } } : {}),
   formatDetection: { telephone: false, email: false, address: false },
 };
 
@@ -32,6 +33,18 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <SiteHeader />
         {children}
         <SiteFooter />
+        {gaEnabled && (
+          <>
+            <Script
+              id="ga-loader"
+              strategy="afterInteractive"
+              src={`https://www.googletagmanager.com/gtag/js?id=${GA_ID}`}
+            />
+            <Script id="ga-init" strategy="afterInteractive">
+              {`window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','${GA_ID}');`}
+            </Script>
+          </>
+        )}
         {adsEnabled && (
           <Script
             id="adsense-loader"
