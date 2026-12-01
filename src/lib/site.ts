@@ -28,6 +28,19 @@ export const ADS = {
   },
 } as const;
 
+/**
+ * Google Analytics 4. Nothing loads until you set NEXT_PUBLIC_GA_MEASUREMENT_ID
+ * (it looks like G-XXXXXXXXXX) as a build variable in Cloudflare.
+ */
+export const GA_ID = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID ?? "";
+export const gaEnabled = /^G-[A-Z0-9]{4,}$/.test(GA_ID);
+
+/**
+ * Google Search Console "HTML tag" verification. Set NEXT_PUBLIC_GSC_VERIFICATION to just the
+ * token from the tag (the part inside content="..."). Not needed if you verify with a DNS record.
+ */
+export const GSC_TOKEN = process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "";
+
 export const adsEnabled = ADS.client.startsWith("ca-pub-");
 
 export type NavItem = { href: string; label: string };
