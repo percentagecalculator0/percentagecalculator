@@ -1,5 +1,5 @@
 import type { PageDef } from "./pages";
-import { SITE } from "./site";
+import { SITE, gaEnabled } from "./site";
 
 const email = SITE.contactEmail;
 const updated = SITE.lastUpdated;
@@ -197,6 +197,19 @@ const privacy: PageDef = {
         },
       ],
     },
+    ...(gaEnabled
+      ? [
+          {
+            h2: "Analytics",
+            blocks: [
+              {
+                t: "p" as const,
+                text: "We use Google Analytics to understand how the site is used, for example which pages are viewed and how visitors find us. It uses cookies and similar technologies to collect information such as your approximate location, device and browser type, and the pages you visit. We use this data as combined statistics and not to identify you. You can block cookies in your browser settings, or use Google’s opt-out browser add-on for Analytics.",
+              },
+            ],
+          },
+        ]
+      : []),
     {
       h2: "Third-party services",
       blocks: [
@@ -205,6 +218,7 @@ const privacy: PageDef = {
           items: [
             "Cloudflare provides hosting, delivery and security for the site.",
             "Google AdSense provides advertising when it is enabled. Google’s use of data is described in Google’s own privacy policy.",
+            ...(gaEnabled ? ["Google Analytics provides visitor statistics."] : []),
           ],
         },
         {
