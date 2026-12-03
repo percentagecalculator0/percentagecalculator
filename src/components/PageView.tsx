@@ -9,7 +9,7 @@ import { BLURBS } from "@/lib/blurbs";
 import { HUB_GROUPS } from "@/lib/blog";
 import { POST_PAGES, pathOf, type PageDef } from "@/lib/pages";
 import { buildJsonLd, getAnyPage, trailFor } from "@/lib/seo";
-import { CALCULATOR_NAV, BLOG_NAV, SITE } from "@/lib/site";
+import { BLOG_NAV, CALCULATOR_NAV, SHOW_DATES, SITE } from "@/lib/site";
 
 function Card({ slug }: { slug: string }) {
   const p = getAnyPage(slug);
@@ -72,11 +72,11 @@ export default function PageView({ page }: { page: PageDef }) {
         <p className="lead">{page.lead}</p>
         {showTrust && (
           <p className="trust">
-            <span>Updated {SITE.lastUpdated}</span>
-            <span aria-hidden="true">·</span>
+            {SHOW_DATES && <span>Updated {SITE.lastUpdated}</span>}
             <span>Every formula is tested</span>
-            <span aria-hidden="true">·</span>
-            <Link href="/methodology">How we calculate</Link>
+            <Link href="/methodology" className="btn-link">
+              How we calculate
+            </Link>
           </p>
         )}
       </header>
