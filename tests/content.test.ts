@@ -3,6 +3,7 @@ import { ALL_PAGES, plain, trailFor } from "../src/lib/seo";
 import { CALCULATOR_PAGES, POST_PAGES, TOOL_PAGES, pathOf, type Block } from "../src/lib/pages";
 import { CALCULATOR_NAV, BLOG_NAV, LEGAL_NAV, METHODOLOGY_NAV, absoluteUrl } from "../src/lib/site";
 import { buildLlmsFullTxt, buildLlmsTxt } from "../src/lib/llms";
+import { buildJsonLd } from "../src/lib/seo";
 import { fmt, solve, type Mode } from "../src/lib/solve";
 
 const slugs = new Set(ALL_PAGES.map((p) => p.slug));
@@ -71,6 +72,19 @@ describe("content rules", () => {
 
   it("FAQ plain text has no link markup", () => {
     for (const p of ALL_PAGES) for (const f of p.faq ?? []) expect(plain(f.a)).not.toMatch(/\]\(/);
+  });
+});
+
+describe("dates are hidden", () => {
+  it("no page text, structured data or llms file contains a date", () => {
+    for (const t of allText()) {
+      expect(t, t).not.toMatch(/November 22, 2026|Last updated|Updated November/);
+    }
+    for (const p of ALL_PAGES) {
+      const ld = JSON.stringify(buildJsonLd(p));
+      expect(ld, p.slug).not.toMatch(/dateModified|datePublished/);
+    }
+    expect(buildLlmsFullTxt()).not.toMatch(/Last updated/);
   });
 });
 
