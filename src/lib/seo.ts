@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { robotsMeta } from "./indexing";
 import { LEGAL_PAGES } from "./legal";
 import { POST_PAGES, HUB_PAGES, TOOL_PAGES, pathOf, type PageDef } from "./pages";
-import { SITE, absoluteUrl } from "./site";
+import { SHOW_DATES, SITE, absoluteUrl } from "./site";
 
 export const ALL_PAGES: PageDef[] = [...TOOL_PAGES, ...POST_PAGES, ...HUB_PAGES, ...LEGAL_PAGES];
 
@@ -41,7 +41,7 @@ export function buildMetadata(page: PageDef): Metadata {
       url: path,
       locale: "en_US",
       images: [{ url: "/og.png", width: 1200, height: 630, alt: SITE.name }],
-      ...(isArticle ? { modifiedTime: SITE.lastUpdatedIso } : {}),
+      ...(isArticle && SHOW_DATES ? { modifiedTime: SITE.lastUpdatedIso } : {}),
     },
     twitter: {
       card: "summary_large_image",
@@ -94,7 +94,7 @@ export function buildJsonLd(page: PageDef): Record<string, unknown> {
       description: page.description,
       isPartOf: { "@id": SITE_ID },
       inLanguage: "en",
-      dateModified: SITE.lastUpdatedIso,
+      ...(SHOW_DATES ? { dateModified: SITE.lastUpdatedIso } : {}),
     },
   ];
 
@@ -122,8 +122,7 @@ export function buildJsonLd(page: PageDef): Record<string, unknown> {
       description: page.description,
       mainEntityOfPage: { "@id": `${url}#webpage` },
       image: `${SITE.url}/og.png`,
-      datePublished: SITE.lastUpdatedIso,
-      dateModified: SITE.lastUpdatedIso,
+      ...(SHOW_DATES ? { datePublished: SITE.lastUpdatedIso, dateModified: SITE.lastUpdatedIso } : {}),
       author: { "@id": ORG_ID },
       publisher: { "@id": ORG_ID },
       inLanguage: "en",
