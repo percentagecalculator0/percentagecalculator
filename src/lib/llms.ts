@@ -2,7 +2,7 @@ import { BLURBS } from "./blurbs";
 import { NOINDEX } from "./indexing";
 import { LEGAL_PAGES } from "./legal";
 import { POST_PAGES, HUB_PAGES, TOOL_PAGES, pathOf, type Block, type PageDef } from "./pages";
-import { SITE, absoluteUrl } from "./site";
+import { SHOW_DATES, SITE, absoluteUrl } from "./site";
 
 /** Turn [text](/path) into [text](https://domain/path) and plain text otherwise. */
 function abs(text: string): string {
@@ -64,7 +64,7 @@ export function buildLlmsFullTxt(): string {
   const pages = [...TOOL_PAGES, ...POST_PAGES, ...HUB_PAGES, ...LEGAL_PAGES];
   const out: string[] = [`# ${SITE.name}`, "", `> ${INTRO}`, ""];
   for (const p of pages) {
-    out.push(`## ${p.h1}`, "", `URL: ${absoluteUrl(pathOf(p.slug))}`, `Last updated: ${SITE.lastUpdated}`, "", abs(p.lead), "");
+    out.push(`## ${p.h1}`, "", `URL: ${absoluteUrl(pathOf(p.slug))}`, ...(SHOW_DATES ? [`Last updated: ${SITE.lastUpdated}`] : []), "", abs(p.lead), "");
     for (const s of p.sections) {
       out.push(`### ${s.h2}`, "");
       for (const b of s.blocks) out.push(blockToMd(b), "");
