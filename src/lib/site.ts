@@ -8,6 +8,8 @@ export const SITE = {
   contactEmail: "contact@percentageincreasecalculator.net",
   lastUpdated: "November 22, 2026",
   lastUpdatedIso: "2026-11-22",
+  // Year shown in the footer copyright line.
+  copyrightYear: 2027,
   themeColor: "#ffffff",
   // Fill these in with the real person or company behind the site. Search engines and AdSense
   // reviewers trust a site more when it says who runs it. Leave "" to hide the section.
@@ -42,6 +44,14 @@ export const gaEnabled = /^G-[A-Z0-9]{4,}$/.test(GA_ID);
 export const GSC_TOKEN = process.env.NEXT_PUBLIC_GSC_VERIFICATION ?? "";
 
 export const adsEnabled = ADS.client.startsWith("ca-pub-");
+
+/**
+ * Dates on the site. Both are off, so no page, post or policy shows a date.
+ * SHOW_DATES: the "Updated ..." line on calculators and posts, and dates in structured data.
+ * SHOW_POLICY_DATES: the "Last updated" line on the Privacy Policy, Terms, Disclaimer and Methodology.
+ */
+export const SHOW_DATES = false;
+export const SHOW_POLICY_DATES = false;
 
 export type NavItem = { href: string; label: string };
 
