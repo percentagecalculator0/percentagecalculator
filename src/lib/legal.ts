@@ -1,8 +1,8 @@
 import type { PageDef } from "./pages";
-import { SITE, gaEnabled } from "./site";
+import { SHOW_POLICY_DATES, SITE, gaEnabled } from "./site";
 
 const email = SITE.contactEmail;
-const updated = SITE.lastUpdated;
+const stamp = SHOW_POLICY_DATES ? `Last updated: ${SITE.lastUpdated}. ` : "";
 const owner = SITE.ownerName;
 
 const about: PageDef = {
@@ -78,7 +78,7 @@ const about: PageDef = {
       blocks: [
         {
           t: "p" as const,
-          text: "Every page shows the date it was last updated. If a formula, example or explanation changes, we update the page and the date. Our [methodology page](/methodology) lists every formula we use and how we test it, and it explains how to report a mistake.",
+          text: "If a formula, example or explanation changes, we update the page. Our [methodology page](/methodology) lists every formula we use and how we test it, and it explains how to report a mistake.",
         },
       ],
     },
@@ -152,7 +152,7 @@ const privacy: PageDef = {
   description:
     "How percentageincreasecalculator.net handles your data. The calculators run in your browser, and we explain cookies, hosting and advertising.",
   h1: "Privacy Policy",
-  lead: `Last updated: ${updated}. This policy explains what happens to your information when you use ${SITE.domain}.`,
+  lead: `${stamp}This policy explains what happens to your information when you use ${SITE.domain}.`,
   sections: [
     {
       h2: "The short version",
@@ -266,7 +266,7 @@ const terms: PageDef = {
   description:
     "The rules for using percentageincreasecalculator.net, including acceptable use, content ownership and limits of liability.",
   h1: "Terms of Use",
-  lead: `Last updated: ${updated}. By using ${SITE.domain} you agree to these terms.`,
+  lead: `${stamp}By using ${SITE.domain} you agree to these terms.`,
   sections: [
     {
       h2: "Using the site",
@@ -342,7 +342,9 @@ const disclaimer: PageDef = {
   description:
     "Important notes about using percentageincreasecalculator.net. The tools are for information only and are not financial, tax or legal advice.",
   h1: "Disclaimer",
-  lead: `Last updated: ${updated}.`,
+  lead: SHOW_POLICY_DATES
+    ? `Last updated: ${SITE.lastUpdated}.`
+    : "Please read this before you use the calculators and blog posts on this site.",
   sections: [
     {
       h2: "For information only",
@@ -402,7 +404,7 @@ const methodology: PageDef = {
   description:
     "The formulas behind every calculator on this site, how numbers are read and rounded, how we test them, and how to report a mistake.",
   h1: "How our calculators work",
-  lead: `Last updated: ${updated}. This page explains the formulas we use, how inputs are handled, how we check the results, and how to tell us about a mistake.`,
+  lead: `${stamp}This page explains the formulas we use, how inputs are handled, how we check the results, and how to tell us about a mistake.`,
   sections: [
     {
       h2: "Our standards",
@@ -495,7 +497,7 @@ const methodology: PageDef = {
       blocks: [
         {
           t: "p",
-          text: `If you believe a result or explanation is wrong, email ${email} with the calculator, the numbers you entered and what you expected. We look into every report, fix confirmed mistakes as soon as we can, and update the date on the page. See also our [about page](/about) and [disclaimer](/disclaimer).`,
+          text: `If you believe a result or explanation is wrong, email ${email} with the calculator, the numbers you entered and what you expected. We look into every report, fix confirmed mistakes as soon as we can, and update the page. See also our [about page](/about) and [disclaimer](/disclaimer).`,
         },
       ],
     },
